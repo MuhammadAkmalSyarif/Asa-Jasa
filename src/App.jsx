@@ -205,7 +205,7 @@ export default function AsaJasaApp() {
           </div>
           <div className="pt-2 border-t border-slate-100">
             <p className="text-[9px] text-slate-500 font-medium tracking-tight leading-snug">
-              Solusi Legalitas, Perizinan, Sertifikasi & IT Developer
+              Solusi Legalitas, Perizinan, Sertifikasi & IT Development
             </p>
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function AsaJasaApp() {
                 <span className="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
               </div>
               <p className="text-xs text-slate-500 hidden sm:block font-medium">
-                ASA JASA • Solusi Legalitas, Perizinan, Sertifikasi & IT Developer
+                ASA JASA • Solusi Legalitas, Perizinan, Sertifikasi & IT Development
               </p>
             </div>
           </div>
@@ -403,7 +403,7 @@ const Dashboard = ({ clients, quotations, invoices, projects, setView, setPrintD
           </div>
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold uppercase tracking-wider mb-2">
-              <Sparkles size={13} className="text-blue-600" /> Solusi Legalitas, Perizinan, Sertifikasi & IT Developer
+              <Sparkles size={13} className="text-blue-600" /> Solusi Legalitas, Perizinan, Sertifikasi & IT Development
             </div>
             <h2 className="text-xl font-black tracking-tight text-slate-900">Sistem Administrasi Terpadu ASA JASA</h2>
             <p className="text-xs text-slate-600 mt-1 max-w-xl leading-relaxed">
@@ -1893,7 +1893,7 @@ const PrintTemplate = ({ data, onClose, clients, invoices = [] }) => {
                   <img src="/logo.png" alt="ASA JASA" className="h-14 w-auto object-contain shrink-0" />
                   <div>
                     <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-none">ASA JASA</h1>
-                    <p className="text-slate-700 font-bold text-xs uppercase tracking-wider mt-1 whitespace-nowrap">Solusi Legalitas, Perizinan, Sertifikasi & IT Developer</p>
+                    <p className="text-slate-700 font-bold text-xs uppercase tracking-wider mt-1 whitespace-nowrap">Solusi Legalitas, Perizinan, Sertifikasi & IT Development</p>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
@@ -2048,7 +2048,7 @@ const PrintTemplate = ({ data, onClose, clients, invoices = [] }) => {
                 <div>
                   <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-none">ASA JASA</h1>
                   <p className="text-blue-700 font-black uppercase text-[11px] tracking-wider mt-1 whitespace-nowrap">
-                    Solusi Legalitas, Perizinan, Sertifikasi & IT Developer
+                    Solusi Legalitas, Perizinan, Sertifikasi & IT Development
                   </p>
                 </div>
               </div>
