@@ -2177,7 +2177,7 @@ const PrintTemplate = ({ data, onClose, clients, invoices = [] }) => {
           <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px] text-slate-600 mb-2.5">
             <p className="font-bold mb-0.5 text-slate-900">Keterangan & Rekening Pembayaran:</p>
             <ul className="list-disc pl-4 space-y-0.5 text-[10px]">
-              <li>Pembayaran ditransfer ke Rekening <strong>Bank Syariah Indonesia (BSI) No.: 7357140123 a.n. PT. Amanah Sejahtera Alhamdulillah</strong>.</li>
+              <li>Pembayaran ditransfer ke Rekening <strong>Bank Syariah Indonesia (BSI) No.: 7357140123 a.n. Asa Jasa Solution</strong>.</li>
               <li>{isInvoice ? 'Invoice ini sah dan berlaku sebagai bukti penagihan resmi.' : 'Harga dan penawaran berlaku 3 hari kerja sejak tanggal surat ini diterbitkan.'}</li>
             </ul>
           </div>
