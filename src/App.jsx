@@ -192,7 +192,7 @@ export default function AsaJasaApp() {
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
               <div className="bg-slate-50 p-1.5 rounded-xl shadow-xs border border-slate-200 flex items-center justify-center shrink-0">
-                <img src="/logo.png" alt="ASA JASA" className="h-8 w-auto object-contain" />
+                <img src="/logo.png?v=2" alt="ASA JASA" className="h-8 w-auto object-contain" />
               </div>
               <div className="min-w-0">
                 <h1 className="text-lg font-black tracking-wider text-slate-900 leading-tight">ASA JASA</h1>
@@ -399,7 +399,7 @@ const Dashboard = ({ clients, quotations, invoices, projects, setView, setPrintD
       <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
         <div className="flex items-start sm:items-center gap-4">
           <div className="bg-slate-50 p-2.5 rounded-2xl shadow-xs border border-slate-200 shrink-0 hidden sm:block">
-            <img src="/logo.png" alt="ASA JASA" className="h-14 w-auto object-contain" />
+            <img src="/logo.png?v=2" alt="ASA JASA" className="h-14 w-auto object-contain" />
           </div>
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold uppercase tracking-wider mb-2">
@@ -1890,7 +1890,7 @@ const PrintTemplate = ({ data, onClose, clients, invoices = [] }) => {
             <div className="border-b-2 border-slate-200 pb-3 mb-6">
               <div className="flex justify-between items-center pb-3 gap-6">
                 <div className="flex items-center gap-4">
-                  <img src="/logo.png" alt="ASA JASA" className="h-14 w-auto object-contain shrink-0" />
+                  <img src="/logo.png?v=2" alt="ASA JASA" className="h-14 w-auto object-contain shrink-0" />
                   <div>
                     <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-none">ASA JASA</h1>
                     <p className="text-slate-700 font-bold text-xs uppercase tracking-wider mt-1 whitespace-nowrap">Solusi Legalitas, Perizinan, Sertifikasi & IT Development</p>
@@ -2044,7 +2044,7 @@ const PrintTemplate = ({ data, onClose, clients, invoices = [] }) => {
             {/* Baris Atas: Logo & Identitas di Kiri, Judul Dokumen di Kanan */}
             <div className="flex justify-between items-center pb-2.5 gap-6">
               <div className="flex items-center gap-3.5">
-                <img src="/logo.png" alt="ASA JASA" className="h-14 w-auto object-contain shrink-0" />
+                <img src="/logo.png?v=2" alt="ASA JASA" className="h-14 w-auto object-contain shrink-0" />
                 <div>
                   <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-none">ASA JASA</h1>
                   <p className="text-blue-700 font-black uppercase text-[11px] tracking-wider mt-1 whitespace-nowrap">
