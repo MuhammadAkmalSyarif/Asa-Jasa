@@ -299,7 +299,9 @@ export default function AsaJasaApp() {
               payments={payments} 
               invoices={invoices} 
               clients={clients} 
+              dbAction={dbAction}
               setPrintData={setPrintData} 
+              showToast={showToast}
             />
           )}
           {view === 'projects' && (
@@ -1410,7 +1412,7 @@ const InvoiceManager = ({ invoices, quotations, clients, payments, dbAction, set
                       <div className="text-xs text-slate-500 mt-0.5">Jatuh tempo: {formatDate(inv.dueDate)}</div>
                     </td>
                     <td className="p-4">
-                      <div className="font-bold text-slate-900">{client?.companyName}</div>
+                      <div className="font-bold text-slate-900">{client?.companyName || 'Klien tidak ditemukan'}</div>
                       <div className="text-xs text-slate-500">Tgl Invoice: {formatDate(inv.date)}</div>
                     </td>
                     <td className="p-4">
@@ -1584,7 +1586,35 @@ const InvoiceManager = ({ invoices, quotations, clients, payments, dbAction, set
 // ==========================================
 // PAYMENT / RECEIPT MANAGER
 // ==========================================
-const PaymentManager = ({ payments, invoices, clients, setPrintData }) => {
+const PaymentManager = ({ payments, invoices, clients, dbAction, setPrintData, showToast }) => {
+  const [deleteTarget, setDeleteTarget] = useState(null);
+
+  const handleDeletePayment = (payment) => {
+    const relatedInvoice = invoices.find(i => i.id === payment.invoiceId);
+    dbAction('payments', 'delete', payment.id);
+
+    if (relatedInvoice) {
+      const remainingPaid = payments
+        .filter(p => p.invoiceId === relatedInvoice.id && p.id !== payment.id)
+        .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+
+      const newStatus =
+        remainingPaid >= relatedInvoice.total
+          ? 'Lunas'
+          : remainingPaid > 0
+            ? 'Parsial'
+            : 'Belum Bayar';
+
+      dbAction('invoices', 'update', relatedInvoice.id, {
+        amountPaid: remainingPaid,
+        paymentStatus: newStatus
+      });
+    }
+
+    showToast(`Pembayaran ${payment.number} berhasil dihapus`);
+    setDeleteTarget(null);
+  };
+
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
@@ -1604,7 +1634,7 @@ const PaymentManager = ({ payments, invoices, clients, setPrintData }) => {
                 <th className="p-4">Jenis & Metode</th>
                 <th className="p-4">Nominal Diterima</th>
                 <th className="p-4">Status</th>
-                <th className="p-4 text-right">Kwitansi</th>
+                <th className="p-4 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm text-slate-700">
@@ -1618,7 +1648,7 @@ const PaymentManager = ({ payments, invoices, clients, setPrintData }) => {
                       <div className="text-xs text-slate-500 mt-0.5">{formatDate(p.date)}</div>
                     </td>
                     <td className="p-4">
-                      <div className="font-bold text-sm text-slate-900">{client?.companyName}</div>
+                      <div className="font-bold text-sm text-slate-900">{client?.companyName || 'Klien tidak ditemukan'}</div>
                       <div className="text-xs text-blue-600 font-bold">{inv?.number || p.invoiceNumber}</div>
                     </td>
                     <td className="p-4 text-sm">
@@ -1627,13 +1657,24 @@ const PaymentManager = ({ payments, invoices, clients, setPrintData }) => {
                     </td>
                     <td className="p-4 font-black text-emerald-600">{formatIDR(p.amount)}</td>
                     <td className="p-4"><Badge status={p.status} /></td>
-                    <td className="p-4 text-right">
-                      <button 
-                        onClick={() => setPrintData({ type: 'receipt', data: p })}
-                        className="px-3.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition-colors"
-                      >
-                        <Printer size={14} /> Cetak Kwitansi
-                      </button>
+                    <td className="p-4 text-right whitespace-nowrap">
+                      <div className="inline-flex justify-end items-center gap-1.5">
+                        <button 
+                          onClick={() => setPrintData({ type: 'receipt', data: p })}
+                          className="h-8 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                          title="Cetak Kwitansi"
+                        >
+                          <Printer size={14} /> Cetak Kwitansi
+                        </button>
+                        <div className="h-5 w-px bg-slate-200 mx-0.5" aria-hidden="true" />
+                        <button
+                          onClick={() => setDeleteTarget(p)}
+                          className="h-8 w-8 inline-flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                          title="Hapus Pembayaran"
+                        >
+                          <Trash size={16} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -1649,6 +1690,15 @@ const PaymentManager = ({ payments, invoices, clients, setPrintData }) => {
           </table>
         </div>
       </div>
+
+      {deleteTarget && (
+        <ConfirmModal
+          title="Hapus Pembayaran & Kwitansi"
+          message={`Apakah Anda yakin ingin menghapus riwayat pembayaran ${deleteTarget.number} (${formatIDR(deleteTarget.amount)})? Status tagihan pada invoice terkait akan disesuaikan otomatis.`}
+          onConfirm={() => handleDeletePayment(deleteTarget)}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
     </div>
   );
 };
