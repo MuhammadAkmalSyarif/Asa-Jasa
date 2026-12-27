@@ -1331,6 +1331,7 @@ const QuotationForm = ({ clients, services, initialData, onSave, onCancel }) => 
 const InvoiceManager = ({ invoices, quotations, clients, payments, dbAction, setPrintData, showToast }) => {
   const [payModal, setPayModal] = useState(null);
   const [receiptListModal, setReceiptListModal] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const handleRecordPayment = (e) => {
     e.preventDefault();
@@ -1424,16 +1425,17 @@ const InvoiceManager = ({ invoices, quotations, clients, payments, dbAction, set
                     <td className="p-4">
                       <Badge status={inv.paymentStatus} />
                     </td>
-                    <td className="p-4 text-right">
-                      <div className="flex justify-end items-center gap-1.5">
-                        <button 
-                          onClick={() => setPrintData({ type: 'invoice', data: inv })} 
-                          className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors" 
-                          title="Cetak Invoice"
-                        >
-                          <Printer size={16} />
-                        </button>
-                        
+                    <td className="p-4 text-right whitespace-nowrap">
+                      <div className="inline-flex justify-end items-center gap-1.5">
+                        {inv.paymentStatus !== 'Lunas' && (
+                          <button 
+                            onClick={() => setPayModal(inv)} 
+                            className="h-8 px-3 text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg text-xs font-bold inline-flex items-center gap-1 shadow-xs transition-colors"
+                          >
+                            <DollarSign size={14} /> Bayar
+                          </button>
+                        )}
+
                         {/* Tombol Kwitansi Resmi */}
                         {invPayments.length > 0 && (
                           <button 
@@ -1444,21 +1446,30 @@ const InvoiceManager = ({ invoices, quotations, clients, payments, dbAction, set
                                 setReceiptListModal(inv);
                               }
                             }} 
-                            className="px-2.5 py-1.5 text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors"
+                            className="h-8 px-2.5 text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
                             title="Cetak Kwitansi Resmi"
                           >
                             <FileCheck size={14} className="text-blue-600" /> Kwitansi ({invPayments.length})
                           </button>
                         )}
 
-                        {inv.paymentStatus !== 'Lunas' && (
-                          <button 
-                            onClick={() => setPayModal(inv)} 
-                            className="px-3 py-1.5 text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg text-xs font-bold flex items-center gap-1 shadow-sm transition-colors"
-                          >
-                            <DollarSign size={14}/> Bayar
-                          </button>
-                        )}
+                        <div className="h-5 w-px bg-slate-200 mx-0.5" aria-hidden="true" />
+
+                        <button 
+                          onClick={() => setPrintData({ type: 'invoice', data: inv })} 
+                          className="h-8 w-8 inline-flex items-center justify-center text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" 
+                          title="Cetak Invoice"
+                        >
+                          <Printer size={16} />
+                        </button>
+
+                        <button 
+                          onClick={() => setDeleteTarget(inv)} 
+                          className="h-8 w-8 inline-flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors" 
+                          title="Hapus Invoice"
+                        >
+                          <Trash size={16} />
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -1546,6 +1557,25 @@ const InvoiceManager = ({ invoices, quotations, clients, payments, dbAction, set
             ))}
           </div>
         </Modal>
+      )}
+
+      {deleteTarget && (
+        <ConfirmModal 
+          title="Hapus Invoice" 
+          message={
+            payments.some(p => p.invoiceId === deleteTarget.id)
+              ? `Apakah Anda yakin ingin menghapus invoice ${deleteTarget.number}? Riwayat pembayaran/kwitansi terkait invoice ini juga akan dihapus.`
+              : `Apakah Anda yakin ingin menghapus invoice ${deleteTarget.number}?`
+          }
+          onConfirm={() => {
+            const relatedPayments = payments.filter(p => p.invoiceId === deleteTarget.id);
+            relatedPayments.forEach(p => dbAction('payments', 'delete', p.id));
+            dbAction('invoices', 'delete', deleteTarget.id);
+            showToast(`Invoice ${deleteTarget.number} berhasil dihapus`);
+            setDeleteTarget(null);
+          }}
+          onCancel={() => setDeleteTarget(null)}
+        />
       )}
     </div>
   );
