@@ -2028,7 +2028,14 @@ const PrintTemplate = ({ data, onClose, clients, invoices = [] }) => {
 
               <div className="grid grid-cols-12 items-baseline border-b border-dashed border-slate-300 pb-2.5">
                 <div className="col-span-4 text-slate-600 font-bold">Metode Pembayaran</div>
-                <div className="col-span-8 font-bold text-slate-800">: {docData.method}</div>
+                <div className="col-span-8 text-slate-800">
+                  : <span className="font-bold">{docData.method}</span>
+                  {!docData.method?.toLowerCase().includes('cash') && (
+                    <div className="text-xs text-slate-500 pl-2 mt-1">
+                      Telah ditransfer ke rekening BSI No. <strong>7357140123</strong> (Asa Jasa Solution) atas nama <strong className="text-slate-800">{client?.companyName || '-'}</strong>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
